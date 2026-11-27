@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Recipe Book & Meal Planner</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+            <div class="brand">
+                <div class="logo">🍽️</div>
+                <h1>Recipe Book</h1>
+                <p>& Meal Planner</p>
+            </div>
+
+            <div class="welcome-text">
+                <h2>Welcome Back!</h2>
+                <p>
+                    Login to explore delicious recipes,plan your meals and manage your nutrition.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <div class="form-header">
+                <h2>Login Account</h2>
+                <p>Enter your account information</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="userType">Select User Type</label>
+
+                    <select id="userType" required>
+                        <option value="">Select User Type</option>
+
+                        <option value="System Administrator"> System Administrator
+                        </option>
+
+                        <option value="Home Cooking Enthusiast"> Home Cooking Enthusiast
+                        </option>
+
+                        <option value="Health-Conscious User"> Health-Conscious User
+                        </option>
+
+                        <option value="Student"> Student
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="userId">User ID</label>
+
+                    <input type="text" id="userId" placeholder="Enter your User ID" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input type="password" id="password" placeholder="Enter your Password" required>
+
+                </div>
+
+                <div id="message"></div>
+
+                <button type="submit" class="login-btn">Login</button>
+
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Register Here</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>

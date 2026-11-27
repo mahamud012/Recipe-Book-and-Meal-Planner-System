@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Recipe Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🍽 Recipe Book</h2>
+        <p class="admin-text">Admin Panel</p>
+
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('users')">Users Management</button>
+        <button onclick="showSection('recipes')">Recipes Management</button>
+        <button onclick="showSection('nutrition')">Nutrition Management</button>
+        <button onclick="showSection('reports')">Reports</button>
+        <button onclick="showSection('password')">Change Password</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <h2>Admin Dashboard</h2>
+            <span>Welcome, Mahamud Hasan Chowdhury</span>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <h1>Dashboard Overview</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <h1 id="totalUsers">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Recipes</h3>
+                    <h1 id="totalRecipes">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Nutrition Items</h3>
+                    <h1 id="totalNutrition">0</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users -->
+        <section id="users" class="section">
+            <h1>Users Management</h1>
+
+            <div class="form-box">
+                <h3>Add New User</h3>
+
+                <input type="text" id="userName" placeholder="Full Name">
+                <input type="text" id="userId" placeholder="User ID">
+                <input type="email" id="userEmail" placeholder="Email">
+                <select id="userType">
+                    <option value="">Select User Type</option>
+                    <option value="Home Cooking Enthusiast">Home Cooking Enthusiast</option>
+                    <option value="Health-Conscious User">Health-Conscious User</option>
+                    <option value="Student">Student</option>
+                </select>
+                <input type="password" id="userPassword" placeholder="Password">
+
+                <button onclick="addUser()">Add User</button>
+            </div>
+
+            <h3>All Registered Users</h3>
+            <div id="userList"></div>
+        </section>
+
+        <!-- Recipes -->
+        <section id="recipes" class="section">
+            <h1>Recipes Management</h1>
+
+            <div class="form-box">
+                <h3>Add New Recipe</h3>
+
+                <input type="text" id="recipeName" placeholder="Recipe Name">
+                <textarea id="recipeIngredients" placeholder="Ingredients (separate by comma)"></textarea>
+                <textarea id="recipeInstructions" placeholder="Cooking Instructions"></textarea>
+                <input type="text" id="recipeTime" placeholder="Preparation Time">
+
+                <button onclick="addRecipe()">Add Recipe</button>
+            </div>
+
+            <h3>All Recipes</h3>
+            <div id="recipeList"></div>
+        </section>
+
+        <!-- Nutrition -->
+        <section id="nutrition" class="section">
+            <h1>Nutrition Management</h1>
+
+            <div class="form-box">
+                <h3>Add Nutrition Information</h3>
+
+                <input type="text" id="nutritionName" placeholder="Food Name">
+                <input type="number" id="calories" placeholder="Calories">
+                <input type="number" id="protein" placeholder="Protein (g)">
+                <input type="number" id="carbs" placeholder="Carbs (g)">
+                <input type="number" id="fat" placeholder="Fat (g)">
+
+                <button onclick="addNutrition()">Add Nutrition</button>
+            </div>
+
+            <h3>Nutrition List</h3>
+            <div id="nutritionList"></div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports" class="section">
+            <h1>Reports</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Registered Users</h3>
+                    <h1 id="reportUsers">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Available Recipes</h3>
+                    <h1 id="reportRecipes">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Nutrition Records</h3>
+                    <h1 id="reportNutrition">0</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Password -->
+        <section id="password" class="section">
+            <h1>Change Admin Password</h1>
+
+            <div class="form-box">
+                <input type="password" id="oldPassword" placeholder="Current Password">
+                <input type="password" id="newPassword" placeholder="New Password">
+                <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+
+                <button onclick="changeAdminPassword()">Update Password</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

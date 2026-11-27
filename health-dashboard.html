@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health-Conscious User Dashboard - Recipe Book</title>
+    <link rel="stylesheet" href="health-dashboard.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🍽 Recipe Book</h2>
+        <p class="user-text">Health-Conscious User</p>
+
+        <button class="nav-btn active-nav" id="navOverview" data-section="overview">Dashboard Overview</button>
+        <button class="nav-btn" id="navGoals" data-section="goals">Set Health Goals</button>
+        <button class="nav-btn" id="navNutrition" data-section="nutrition">Nutrition Information</button>
+        <button class="nav-btn" id="navSummary" data-section="summary">Daily Nutrition Summary</button>
+        <button class="nav-btn" id="navFinder" data-section="finder">Healthy Recipe Finder</button>
+        <button onclick="logout()">Log Out</button>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <h2>Health-Conscious User Dashboard</h2>
+            <span id="welcomeText">Welcome</span>
+        </header>
+
+        <section id="overview" class="section active">
+            <h1>Dashboard Overview</h1>
+            <p id="overviewWelcome" class="intro-text"></p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Daily Calorie Goal</h3>
+                    <h1 id="cardGoalCalories">Not set</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Calories Eaten Today</h3>
+                    <h1 id="cardEatenCalories">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Recipes</h3>
+                    <h1 id="cardTotalRecipes">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Recipes With Nutrition Info</h3>
+                    <h1 id="cardRecipesWithNutrition">0</h1>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h3>My Saved Health Goals</h3>
+                <div id="savedGoalsBox"></div>
+            </div>
+        </section>
+
+        <section id="goals" class="section">
+            <h1>Set Health Goals</h1>
+
+            <div class="form-box">
+                <h3>My Daily Nutrition Goals</h3>
+
+                <form id="goalForm">
+                    <label for="goalCalories">Daily Calorie Target (kcal)</label>
+                    <input type="number" id="goalCalories" min="1" step="any" placeholder="Example: 2000">
+
+                    <label for="goalProtein">Daily Protein Target (g)</label>
+                    <input type="number" id="goalProtein" min="1" step="any" placeholder="Example: 60">
+
+                    <label for="goalCarbs">Daily Carbohydrate Target (g)</label>
+                    <input type="number" id="goalCarbs" min="1" step="any" placeholder="Example: 250">
+
+                    <label for="goalFat">Daily Fat Target (g)</label>
+                    <input type="number" id="goalFat" min="1" step="any" placeholder="Example: 65">
+
+                    <button type="submit">Save Goals</button>
+                </form>
+
+                <p id="goalMessage"></p>
+            </div>
+        </section>
+
+        <section id="nutrition" class="section">
+            <h1>Nutrition Information</h1>
+            <p class="intro-text">Nutrition information added by the Admin is shown below.</p>
+
+            <div id="nutritionCards" class="card-list"></div>
+            <div id="otherFoodsBox"></div>
+        </section>
+
+        <section id="summary" class="section">
+            <h1>Daily Nutrition Summary</h1>
+
+            <div class="form-box">
+                <h3>Add Food Eaten Today</h3>
+
+                <select id="recipeSelect"></select>
+                <button id="consumeBtn">Mark as Consumed</button>
+                <button type="button" id="popBtn" class="clear-btn">Undo Last Food</button>
+
+                <p id="selectNote" class="small-text"></p>
+                <p id="consumeMessage"></p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Calories Consumed</h3>
+                    <h1 id="totalCalories">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Protein Consumed</h3>
+                    <h1 id="totalProtein">0 g</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Carbohydrates Consumed</h3>
+                    <h1 id="totalCarbs">0 g</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Fat Consumed</h3>
+                    <h1 id="totalFat">0 g</h1>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h3>Progress Compared With My Goals</h3>
+                <div id="progressBox"></div>
+            </div>
+
+            <h3 id="foodListTitle">Foods Eaten Today</h3>
+            <div id="foodList"></div>
+        </section>
+
+        <section id="finder" class="section">
+            <h1>Healthy Recipe Finder</h1>
+
+          <div class="form-box">
+           <h3>Filter Recipes</h3>
+
+                <form id="finderForm">
+                    <input type="text" id="searchName" placeholder="Search by recipe name">
+
+                    <div class="filter-row">
+                        <div>
+                            <label for="maxCalories">Maximum Calories</label>
+                            <input type="number" id="maxCalories" min="0" step="any" placeholder="kcal">
+                        </div>
+
+                        <div>
+                            <label for="minProtein">Minimum Protein (g)</label>
+                            <input type="number" id="minProtein" min="0" step="any" placeholder="grams">
+                        </div>
+
+                        <div>
+                            <label for="maxCarbs">Maximum Carbohydrates (g)</label>
+                            <input type="number" id="maxCarbs" min="0" step="any" placeholder="grams">
+                        </div>
+
+                        <div>
+                            <label for="maxFat">Maximum Fat (g)</label>
+                            <input type="number" id="maxFat" min="0" step="any" placeholder="grams">
+                        </div>
+                    </div>
+
+                    <button type="submit">Filter Recipes</button>
+                    <button type="button" id="clearBtn" class="clear-btn">Clear Filter</button>
+                </form>
+            </div>
+
+            <p id="finderCount" class="small-text"></p>
+            <div id="finderResults" class="card-list"></div>
+        </section>
+
+    </div>
+
+    <script src="health-dashboard.js"></script>
+</body>
+</html>

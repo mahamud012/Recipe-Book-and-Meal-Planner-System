@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="student-dashboard.css">
+</head>
+<body>
+
+    <div class="header">
+        <h2>Recipe Book and Meal Planner</h2>
+        <p>Welcome, Student</p>
+    </div>
+
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#search">Ingredient Search</a>
+        <a href="#meal">Meal Planning</a>
+        <a href="#templates">Saved Templates</a>
+        <a href="#shopping">Shopping List</a>
+        <a href="#profile">Profile</a>
+        <a href="#password">Change Password</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container">
+
+        <div id="home" class="box">
+            <h2>Student Dashboard</h2>
+            <p>Welcome to your personal meal planner.</p>
+            <p>Here you can search recipes, plan meals and make shopping lists.</p>
+        </div>
+
+        <div id="search" class="box">
+            <h2>1. Ingredient Search</h2>
+            <p>Enter an ingredient to find a recipe.</p>
+            <input type="text" id="ingredient" placeholder="Enter ingredient">
+            <button onclick="searchRecipe()">Search</button>
+            <p id="searchResult"></p>
+        </div>
+
+        <div id="meal" class="box">
+            <h2>2. Quick Meal Planning</h2>
+
+            <label>Select Day:</label>
+            <select id="day">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+            </select>
+
+            <label>Select Meal:</label>
+            <select id="mealType">
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Dinner</option>
+            </select>
+
+            <label>Select Recipe:</label>
+            <select id="recipe">
+                <option>Egg Sandwich</option>
+                <option>Vegetable Khichuri</option>
+                <option>Chicken Biryani</option>
+                <option>Pasta</option>
+            </select>
+
+            <button onclick="addMeal()">Add Meal</button>
+            <p id="mealResult"></p>
+        </div>
+
+        <div id="templates" class="box">
+            <h2>3. Save Meal Plan Templates</h2>
+            <button onclick="saveTemplate()">Save Current Meal Plan</button>
+            <p id="templateResult">No saved templates.</p>
+        </div>
+
+        <div id="shopping" class="box">
+            <h2>4. Generate Shopping List</h2>
+            <button onclick="makeShoppingList()">Generate List</button>
+            <p id="shoppingResult"></p>
+        </div>
+
+        <div id="profile" class="box">
+            <h2>My Profile</h2>
+            <label>Name:</label>
+            <input type="text" id="name" value="Student">
+            <label>Email:</label>
+            <input type="email" id="email" value="student@example.com">
+            <button onclick="updateProfile()">Update Profile</button>
+        </div>
+
+        <div id="password" class="box">
+            <h2>Change Password</h2>
+            <input type="password" id="newPassword" placeholder="Enter new password">
+            <button onclick="changePassword()">Change Password</button>
+        </div>
+
+    </div>
+
+    <script src="student-dashboard.js"></script>
+</body>
+</html>
